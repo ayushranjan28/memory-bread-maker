@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory Bread Maker — Anki-Pan 3000</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="pocket-header">
+    <div class="header-brand">
+      <button id="bell-btn" class="dora-bell" type="button" title="Ring Doraemon's Bell" aria-label="Ring Doraemon's Bell">🔔</button>
+      <div>
+        <h1>Memory Bread Maker</h1>
+        <p class="subtitle">Anki-Pan 3000 • 4D Pocket Study Companion</p>
+      </div>
+    </div>
+    <div class="header-stats">
+      <div class="stat-pill">
+        <span class="stat-label">Slices Eaten</span>
+        <span id="slice-count" class="stat-value">0</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="break-banner" class="break-banner hidden" role="alert">
+    <span>🔔 <strong>Study-Break Bell!</strong> You've eaten 3 slices—take a sip of water and rest your eyes!</span>
+    <button id="dismiss-break-btn" class="btn-small" type="button">Got it!</button>
+  </div>
+
+  <main class="workspace">
+    <section class="card scanner-card" aria-labelledby="scanner-heading">
+      <h2 id="scanner-heading">1. 4D Note Scanner</h2>
+
+      <label for="note-input" class="field-label">Study Note or Formula</label>
+      <textarea
+        id="note-input"
+        rows="4"
+        placeholder="Type a formula, vocabulary word, or fact to toast onto bread..."
+      ></textarea>
+
+      <div class="presets">
+        <span class="presets-label">Quick Presets:</span>
+        <button type="button" class="preset-chip" data-preset="physics">⚡ E = mc²</button>
+        <button type="button" class="preset-chip" data-preset="geometry">📐 a² + b² = c²</button>
+        <button type="button" class="preset-chip" data-preset="history">🌏 1969: First Moon Landing</button>
+      </div>
+
+      <div class="controls-grid">
+        <div>
+          <label for="flavor-select" class="field-label">Toast Flavor</label>
+          <select id="flavor-select">
+            <option value="butter">Classic Butter</option>
+            <option value="honey">Golden Honey</option>
+            <option value="dorayaki">Dorayaki Red Bean</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="language-select" class="field-label">Translation Mode</label>
+          <select id="language-select">
+            <option value="original">Original</option>
+            <option value="ja">Japanese (日本語)</option>
+            <option value="es">Spanish (Español)</option>
+            <option value="fr">French (Français)</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="toggle-row">
+        <input type="checkbox" id="zero-sugar-toggle" />
+        <span>Zero-Sugar Crispy Mode (late-night study safe)</span>
+      </label>
+
+      <p id="error-msg" class="error-msg hidden" role="status"></p>
+
+      <button id="toast-btn" class="btn-primary" type="button">
+        🍞 Scan &amp; Toast Bread
+      </button>
+    </section>
+
+    <section class="card preview-card" aria-labelledby="preview-heading">
+      <h2 id="preview-heading">2. Fresh Memory Bread</h2>
+
+      <div id="bread-slice" class="bread-slice empty">
+        <div class="bread-crust">
+          <div class="bread-crumb">
+            <div id="bread-badges" class="bread-badges"></div>
+            <p id="bread-text" class="bread-text">
+              Your toasted study notes will appear here!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-actions">
+        <button id="eat-btn" class="btn-eat" type="button" disabled>
+          😋 Eat Slice &amp; Memorize
+        </button>
+      </div>
+
+      <div class="tray-section">
+        <div class="tray-header">
+          <h3>Memorized Notes Tray</h3>
+          <button id="clear-tray-btn" class="btn-link" type="button">Clear</button>
+        </div>
+        <ul id="memorized-list" class="memorized-list">
+          <li class="tray-empty">No slices eaten yet. Toast a note and take a bite!</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
